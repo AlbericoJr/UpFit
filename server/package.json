@@ -12,15 +12,15 @@
   "author": "Rodrigo Gonçalves Santana",
   "license": "ISC",
   "dependencies": {
-    "axios": "^1.9.0",
+    "axios": "^1.22.0",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dayjs": "^1.11.5",
     "express": "^4.18.1",
     "express-async-errors": "^3.1.1",
-    "jsonwebtoken": "^8.5.1",
+    "jsonwebtoken": "^9.0.3",
     "knex": "^2.2.0",
-    "multer": "^1.4.5-lts.1",
+    "multer": "^2.5.0",
     "sqlite3": "^5.0.11",
     "swagger-ui-express": "^4.5.0",
     "uuid": "^9.0.0"
