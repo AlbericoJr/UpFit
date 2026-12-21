@@ -5,16 +5,29 @@ const path = require("path");
 const TMP_FOLDER = path.resolve(__dirname, "..", "..", "tmp");
 const UPLOADS_FOLDER = path.resolve(TMP_FOLDER, "uploads");
 
+const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
 const MULTER = {
   storage: multer.diskStorage({
     destination: TMP_FOLDER,
     filename(request, file, callback) {
       const fileHash = crypto.randomBytes(10).toString("hex");
-      const fileName = `${fileHash}-${file.originalname}`;
+      const extension = path.extname(file.originalname).toLowerCase();
+      const fileName = `${fileHash}${extension}`;
 
       return callback(null, fileName);
     },
   }),
+  limits: {
+    fileSize: 5 * 1024 * 1024,
+  },
+  fileFilter(request, file, callback) {
+    if (!ALLOWED_MIME_TYPES.includes(file.mimetype)) {
+      return callback(new Error("Formato de imagem não suportado"));
+    }
+
+    return callback(null, true);
+  },
 };
 
 module.exports = {

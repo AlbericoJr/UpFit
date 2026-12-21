@@ -23,6 +23,8 @@ class UserAvatarController {
 
     await knex("users").where({ id: user_id }).update(user);
 
+    delete user.password;
+
     return response.json(user);
   }
 }
