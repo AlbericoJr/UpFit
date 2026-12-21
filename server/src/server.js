@@ -1,6 +1,24 @@
 require("express-async-errors");
 
+const fs = require("fs");
 const path = require("path");
+
+// Carrega server/.env quando ele existe (desenvolvimento local).
+// Em produção, as variáveis vêm do provedor e este passo é ignorado.
+const envPath = path.resolve(__dirname, "..", ".env");
+if (typeof process.loadEnvFile === "function" && fs.existsSync(envPath)) {
+  process.loadEnvFile(envPath);
+}
+
+// Falha cedo e com mensagem clara: sem JWT_SECRET, o login quebraria
+// depois com um erro genérico do jsonwebtoken.
+if (!process.env.JWT_SECRET) {
+  throw new Error(
+    "JWT_SECRET não definido. Crie server/.env a partir de server/.env.example " +
+      "com um segredo novo (ex.: node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\") " +
+      "ou defina a variável no ambiente do provedor. Requer Node 20.12+ para ler o .env automaticamente."
+  );
+}
 
 const swaggerDocument = require("./docs/swagger.json");
 const swaggerUI = require("swagger-ui-express");
