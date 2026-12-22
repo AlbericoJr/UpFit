@@ -7,7 +7,8 @@
     "start": "node ./src/server.js",
     "dev": "nodemon ./src/server.js",
     "migrate": "knex migrate:latest",
-    "seed": "knex seed:run"
+    "seed": "knex seed:run",
+    "smoke": "node scripts/smoke-test.js"
   },
   "author": "Rodrigo Gonçalves Santana",
   "license": "ISC",

@@ -1,5 +1,6 @@
 const knex = require("../database");
 const DiskStorage = require("../providers/DiskStorage");
+const AppError = require("../utils/AppError");
 
 class UserAvatarController {
   async update(request, response) {
