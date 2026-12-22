@@ -2,6 +2,8 @@ const multer = require("multer");
 const crypto = require("crypto");
 const path = require("path");
 
+const AppError = require("../utils/AppError");
+
 const TMP_FOLDER = path.resolve(__dirname, "..", "..", "tmp");
 const UPLOADS_FOLDER = path.resolve(TMP_FOLDER, "uploads");
 
@@ -23,7 +25,9 @@ const MULTER = {
   },
   fileFilter(request, file, callback) {
     if (!ALLOWED_MIME_TYPES.includes(file.mimetype)) {
-      return callback(new Error("Formato de imagem não suportado"));
+      return callback(
+        new AppError("Formato de imagem não suportado. Envie JPG, PNG ou WebP.", 400)
+      );
     }
 
     return callback(null, true);

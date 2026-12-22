@@ -26,6 +26,7 @@ const uploadConfig = require("./configs/upload");
 const AppError = require("./utils/AppError");
 const express = require("express");
 const cors = require("cors");
+const multer = require("multer");
 
 const app = express();
 
@@ -52,6 +53,21 @@ app.use((err, request, response, next) => {
     return response.status(err.statusCode).json({
       status: "error",
       message: err.message,
+    });
+  }
+
+  // Erros do upload (multer) são erro do cliente, não do servidor:
+  // arquivo acima do limite vira 413 e os demais viram 400.
+  if (err instanceof multer.MulterError) {
+    const statusCode = err.code === "LIMIT_FILE_SIZE" ? 413 : 400;
+    const message =
+      err.code === "LIMIT_FILE_SIZE"
+        ? "Imagem muito grande. O limite é 5 MB."
+        : "Não foi possível processar o upload da imagem.";
+
+    return response.status(statusCode).json({
+      status: "error",
+      message,
     });
   }
 
